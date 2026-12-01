@@ -5,9 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Benchmarks — edva vs. Clang, Rust, Zig &amp; Go</title>
   <meta name="description" content="Standardized native benchmarks comparing Edva against Clang (C), Rust, Zig, and Go with verified identical outputs, peak RSS, binary size, and compile time.">
+  <meta name="keywords" content="edva benchmarks, systems language benchmark, edva vs rust, edva vs zig, edva vs clang, edva vs go, LLVM native performance">
+  <meta name="author" content="baldgeorge">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://edva-lang.github.io/benchmarks/">
   <meta name="theme-color" content="#161626">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edva-lang.github.io/benchmarks/">
+  <meta property="og:title" content="Benchmarks — edva vs. Clang, Rust, Zig &amp; Go">
+  <meta property="og:description" content="Standardized native benchmarks comparing Edva against Clang (C), Rust, Zig, and Go with verified identical outputs, peak RSS, binary size, and compile time.">
+  <meta property="og:image" content="https://edva-lang.github.io/og-card.png">
+  <meta property="og:image:secure_url" content="https://edva-lang.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="edva programming language native benchmark results against Clang, Rust, Zig, and Go">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="edva">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:domain" content="edva-lang.github.io">
+  <meta name="twitter:url" content="https://edva-lang.github.io/benchmarks/">
+  <meta name="twitter:creator" content="@baldgeorge">
+  <meta name="twitter:title" content="Benchmarks — edva vs. Clang, Rust, Zig &amp; Go">
+  <meta name="twitter:description" content="Standardized native benchmarks comparing Edva against Clang (C), Rust, Zig, and Go with verified identical outputs, peak RSS, binary size, and compile time.">
+  <meta name="twitter:image" content="https://edva-lang.github.io/og-card.png">
+  <meta name="twitter:image:alt" content="edva programming language native benchmark results against Clang, Rust, Zig, and Go">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://edva-lang.github.io/benchmarks/#article",
+        "headline": "Benchmarks — edva vs. Clang, Rust, Zig & Go",
+        "description": "Standardized native benchmarks comparing Edva against Clang (C), Rust, Zig, and Go with verified identical outputs, peak RSS, binary size, and compile time.",
+        "url": "https://edva-lang.github.io/benchmarks/",
+        "image": "https://edva-lang.github.io/og-card.png",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "name": "baldgeorge",
+          "url": "https://github.com/baldgeorge"
+        },
+        "isPartOf": {
+          "@id": "https://edva-lang.github.io/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "edva",
+            "item": "https://edva-lang.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Benchmarks",
+            "item": "https://edva-lang.github.io/benchmarks/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">

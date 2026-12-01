@@ -3,3 +3,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://edva-lang.github.io/sitemap.xml
+Sitemap: https://edva-lang.github.io/edva/sitemap.xml
