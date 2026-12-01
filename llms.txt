@@ -17,7 +17,8 @@
 - **Integer Literals & Types**:
   - `Int` is fixed 64-bit (`i64`) on all CPU architectures (no target-dependent `isize`/`usize`).
     Machine pointer width is represented by `Addr`.
-  - Unsuffixed integer literals default to `Int` (or the type set by `#pragma number <type>`).
+  - Unsuffixed integer literals default to `Int` (or the type set by `#pragma(integer = <type>)`).
+  - Unsuffixed float literals default to `Float` (or the type set by `#pragma(float = <type>)`).
   - The type system never silently coerces ambiguous expressions or unresolved type variables
     to `Int`. Unresolved types emit `E3103`.
 - **Binary Comparisons**: `<`, `>`, `==`, `!=`, `!<` (greater-or-equal), `!>` (less-or-equal).
@@ -28,11 +29,12 @@
 - **Clean Choices**: Single-branch choices `cond | action` evaluate as statements. Never supply
   dummy `| 0` fallbacks. In expression position, choices whose branches all return `RamPN`
   (`< T | >`) or `RamNP` (`< | E >`) synthesize an implicit `| <-->` or `| <++>` fallback.
-- **Unquoted Imports**: `#use net`, `#use io`, `#use libc`.
-- **Unified Strings & Interpolation**: Double-quoted strings `"..."` support single-line and
-  multiline (margin stripping when starting with `"\n`). Dynamic interpolation `${expr}` supports
-  scalar primitives (`Int`, `UInt`, `Float`, `Rune`, `String`), desugaring to `%to_str(expr)`
-  without requiring `#use str`. Triple-quotes `"""` are retired (`E1018`).
+- **Nominal `#type` Records & Field Checking**: Concrete `#type` record/bitfield declarations are
+  nominally distinct (`E3084: Record name mismatch`); `#type B A` creates a transparent alias for
+  `A`. Anonymous records `(x = 1, y = 2)` check explicit field names (`E3084`), while positional
+  tuples `(1, 2)` unify by field count and element types.
+- **Quote-Free 3-Way Imports**: `#use str` (std), `#use ./ui` (local), `#use @vid/browser` (package), `#use ./app(ui, index)` (functor).
+- **Unified Strings & Interpolation**: Double-quoted `"..."` and triple-quoted `"""..."""` (allowing unescaped `"`) support single-line and multiline (margin stripping when starting with `\n`). Dynamic interpolation `${expr}` supports scalar primitives (`Int`, `UInt`, `Float`, `Rune`, `String`), desugaring to `%to_str(expr)` without requiring `#use str`.
 - **Line Length**: Lines must not exceed 100 characters.
 
 ---
@@ -42,10 +44,10 @@
 <!-- BEGIN operators.yaml -->
 | Tier | LBP | RBP | Operators | Associativity |
 |---|---|---|---|---|
-| cycle | 10 | 20 | `@` `@@` `>--` `-->` `--^` | left |
+| cycle | 10 | 20 | `@` `@@` `@>` `@@>` `>--` `-->` `--^` | left |
 | sequence | 20 | 30 | `;` | left |
-| apply | 30 | 30 | `$` `$:` | right |
-| feed | 40 | 50 | `$>` `$>>` | left |
+| apply | 30 | 30 | `$` | right |
+| feed | 40 | 50 | `$>` `$>>` `$+>` `$->` `.>` | left |
 | choice | 50 | 60 | `|` `[pattern]` `!|` `|->` `|+>` `|-->` `|++>` | left |
 | assignment | 60 | 50 | `=` `:=` `+=` `::=` | right |
 | range | 70 | 80 | `..` | left |
@@ -55,21 +57,24 @@
 | bitwise xor | 105 | 110 | `.^.` | left |
 | bitwise and | 110 | 120 | `.&.` | left |
 | comparison | 120 | 130 | `<` `>` `==` `!=` `!<` `!>` | left, same-line |
-| shift | 130 | 140 | `.<.` `.>.` | left |
+| shift | 130 | 140 | `.<.` `.>.` | none |
 | addition | 140 | 150 | `+` `-` | left |
 | multiplication | 150 | 160 | `*` `/` `%` | left |
 | unary prefix | 160 | 180 | `!` `+` `&` `++` `.!.` `~~` `?` `??` `-x` `#size` | right |
-| postfix / apply | 170 | 180 | `call ()` `.` `::` `: cast` `{N}` `@[...]` `!!` `--!` | left |
+| postfix / apply | 170 | 180 | `call ()` `.` `::` `: cast` `{N}` `@[...]` `.expect("reason")` `--!` | left |
 | primary | 180 | 180 | `primary` | left |
 
 <!-- END operators.yaml -->
 
 Notable precedence rules:
-- Infix apply `$` and feed `$>` sit below the choice tier.
-- Postfix error propagation `--!` sits in the postfix tier (tier 18).
-- Cycle jumps (`-->`, `--^`) and cycle escape (`>--`) sit in the cycle tier (tier 1).
-- Bitwise precedence is C-style: `||` < `&&` < `.|.` < `.&.` < comparison < `.<.` `.>.`
-  < `+` `-` < `*` `/` `%`.
+- Infix apply `$` and feed-tier operators (`$>`, `$>>`, `$+>`, `$->`, `.>`) sit below the choice
+  tier, and feed-tier operators can start indented multiline continuation lines.
+- Postfix error propagation `--!` sits in the postfix tier (tier 18); zero-arg calls use postfix `!`
+  (`f!`; empty `f()` is rejected with `E2086`).
+- Cycle jumps (`-->`, `--^`), cycle escape (`>--`), and expression-valued `@>` sit in the cycle
+  tier (tier 1).
+- Bitwise precedence is C-style: `||` < `&&` < `.|.` < `.^.` < `.&.` < comparison < `.<.` `.>.`
+  (non-associative, `E2025`) < `+` `-` < `*` `/` `%`.
 
 ---
 
@@ -91,8 +96,29 @@ types and cannot be implicitly coerced between one another.
 
 # 4. Essential Control Flow & Error Handling
 
-- **Choice**: `x [100] "perfect" [> 89] "pass" | "fail"`
-- **Cycle**: `0..count @ i => (i == 5 | -->)`
+- **Choice**: `x [100] "perfect" [90...99] "great" [> 49] "pass" | "fail"` (guards also support negated `x ![...]`, record/tuple OR patterns `[(1, 2), (3, 4)]`, and `#param` type shapes `T [(..)]`).
+- **Unwrap-or-Default (`|_|`)**: `val = opt_or_res |_| fallback`.
+- **Headless Choice Function**: `classify = [100] "perfect" [> 89] "pass" | "fail"` (a scrutinee-less `[guard]` choice outside an `@` cycle body desugars into a 1-argument function over `_`, callable as `classify(95)` or `95 $> [> 89] "pass" | "fail"`).
+- **Pipelines, Composition & Functor Maps**:
+  - `x $> f(a)` feeds `x` as first arg (evaluating `x` once when RHS uses `_` or `_(field = val)`);
+    a `_` argument slot receives `x` instead: `s $> str::split(_, ",")` == `str::split(s, ",")`;
+  - Placeholder partial application: `f(_, a)` as a call argument or `[predicate]` guard (with `_`
+    not bound by a payload branch / cycle body / implicit lambda) is `_ => f(_, a)`:
+    `apply(sub(_, 5), 20)`, `k [gt(_, 5)] "big" | "small"`;
+  - `f .> g` composes functions left-to-right (`(f .> g)(x)` == `g(f(x))`);
+  - `r $>> cont` binds positive ram payloads into ram-returning `cont` (or the `_` slot of a ram-returning call: `r $>> sub_opt(_, 3)`);
+  - `r $+> f` maps `f` over the positive slot (`< T | E >` / `< T | >`), and `r $-> g` maps `g` over
+    the negative slot (`< T | E >` / `< | E >`).
+- **Record Copy-with-Update & Destructuring**:
+  - `rec(field = val, ...)` and pipeline `rec $> _(field = val, ...)` copy a nominal or anonymous
+    record and override named fields without repeating the type name;
+  - Positional `(a, b)` and named `(x, y)` / `(x = lx, y = ly)` destructuring work in `=`
+    bindings, `=>` lambda parameters, and `@` / `@>` cycle binders.
+- **Cycle (`@`, `@@`) & Expression Cycle (`@>`, `@@>`)**:
+  - Statement cycle: `0..count @ i => (i == 5 | -->)` or condition cycle `(n' !< 8) @ (n' = n' - 8)`
+  - Map / Filter-Map: `xs @> (_ * 2)` (`U{}`), `xs @> x => x > 0 | <+ x * 10 +>` (`U{}`), `"abc" @@> r => Rune(Int(r) - 32)` (`Builder` when element is `Rune`)
+  - Direct Freeze / Seeded Builder: `+(words @> (_ + ";"))` (`String`), `({}, words) @> (_ + ",")` (`Builder`), `({64}, words) @> b, w => b += (w, "\n")` (`Builder`)
+  - Seeded Fold: `(0, xs) @> (+)` (`Acc`), `(0, pairs) @> acc, (a, b) => acc + a * b`
 - **Cycle Escape**: `found = 0..10 @ i => (i == 3 | -->) >-- 3` (returns `< Int | >`)
 - **Early Return**: `--| value` returns value immediately; bare `--|` returns from void functions.
 - **Branch Return Sugars**: `|->` (returns `<->`), `|+>` (returns `<+>`), `|-->` (returns `<-->`),
@@ -113,5 +139,5 @@ types and cannot be implicitly coerced between one another.
 - [Curated Full Guide](llms-full.txt): Extended language guide, grammar, and standard library modules.
 - [Quickstart](start/quickstart.qmd): Introduction to syntax and essential concepts.
 - [Operators](reference/language/operators.qmd): Detailed operator documentation.
-- [Ramifications Guide](guide/ramifications.qmd): Comprehensive ramification concepts.
-- [Standard Library](reference/stdlib/index.qmd): Full module reference (`io`, `fs`, `in`, `net`, `json`, `sort`, `math`, `str`, `unicode`, `utf`, `event`, `uring`, `color`, `fp`, `type`).
+- [Ramifications & Error Reference](reference/types/ram.qmd): Comprehensive ramification and error specification.
+- [Standard Library](reference/stdlib/index.qmd): Complete 44-module reference (`ascii`, `base64`, `bench`, `binary`, `ccl`, `cli`, `color`, `const`, `crypto`, `csv`, `deque`, `dom`, `event`, `flate`, `fmt`, `fp`, `fs`, `hash`, `heap`, `hex`, `http`, `img`, `in`, `io`, `json`, `kv`, `libc`, `log`, `math`, `mem`, `net`, `os`, `path`, `rand`, `regex`, `set`, `sort`, `str`, `sys`, `test`, `time`, `type`, `unicode`, `uring`, `url`, `utf`).
