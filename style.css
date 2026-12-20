@@ -260,25 +260,26 @@ main {
 .hero {
    width: 100%;
    text-align: left;
-   margin-bottom: 3rem;
+   margin-top: 0.75rem;
+   margin-bottom: 3.5rem;
 }
 
 .hero-lockup {
    display: flex;
-   align-items: flex-end;
-   gap: 0.85rem;
-   margin-bottom: 0.45rem;
+   align-items: center;
+   gap: 1.35rem;
+   margin-bottom: 1.75rem;
 }
 
 .brand-logo-wrap {
    display: inline-flex;
    justify-content: flex-start;
-   align-items: flex-start;
+   align-items: center;
    flex-shrink: 0;
 }
 
 .brand-logo {
-   width: 68px;
+   width: 84px;
    height: auto;
    color: var(--accent-mint);
    filter: drop-shadow(0 4px 12px rgba(11, 115, 83, 0.15));
@@ -286,6 +287,13 @@ main {
       transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
       color 0.25s ease,
       filter 0.3s ease;
+}
+
+.brand-text {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   gap: 0.55rem;
 }
 
 @media (max-width: 680px) {
@@ -302,10 +310,14 @@ main {
       padding: 2rem 1.25rem 3rem 1.25rem;
    }
    .hero-lockup {
-      gap: 0.65rem;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
    }
    .brand-logo {
-      width: 52px;
+      width: 64px;
+   }
+   .brand-text {
+      gap: 0.4rem;
    }
    .brand-title {
       font-size: 72px;
@@ -324,7 +336,7 @@ main {
    font-family: "Gloock", serif;
    font-weight: 400;
    font-size: 96px;
-   line-height: 0.86;
+   line-height: 0.82;
    letter-spacing: -0.02em;
    margin: 0;
    color: var(--text-color);
@@ -338,8 +350,9 @@ main {
    font-size: 0.8rem;
    font-weight: 400;
    letter-spacing: 0.04em;
+   line-height: 1.25;
    color: var(--text-muted);
-   margin: 0 0 1.35rem 0;
+   margin: 0;
 }
 
 .tagline {
@@ -347,7 +360,7 @@ main {
    color: var(--text-sub);
    font-weight: 400;
    max-width: 640px;
-   margin: 0 0 0.85rem 0;
+   margin: 0 0 1rem 0;
    line-height: 1.5;
 }
 
@@ -361,7 +374,7 @@ main {
       Consolas, monospace;
    font-size: 0.8rem;
    color: var(--text-sub);
-   margin: 0 0 1.65rem 0;
+   margin: 0 0 1.85rem 0;
 }
 
 .targets-label {
