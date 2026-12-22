@@ -6,7 +6,7 @@
   <title>edva — a zero-bare-keyword, expression-oriented systems language</title>
   
   <meta name="description" content="A zero-bare-keyword, expression-oriented systems language targeting Linux, Apple Silicon (macOS), and WebAssembly via LLVM.">
-  <meta name="keywords" content="edva, edva programming language, systems programming language, LLVM, WebAssembly, Wasm, zero keywords, arena allocator, ramifications, static typing">
+  <meta name="keywords" content="edva, edva programming language, systems programming language, LLVM, WebAssembly, Wasm, zero keywords, arena allocator, polars, static typing">
   <meta name="author" content="baldgeorge">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://edva.dev/">
@@ -166,7 +166,7 @@
       <div class="showcase-box">
         <nav class="tabs-bar" role="tablist">
           <button class="tab-btn active" data-tab="tab-choices">Choices & Flow</button>
-          <button class="tab-btn" data-tab="tab-rams">Ramifications & Errors</button>
+          <button class="tab-btn" data-tab="tab-polars">Polars & Errors</button>
           <button class="tab-btn" data-tab="tab-builder">Builders & Memory</button>
           <button class="tab-btn" data-tab="tab-server">HTTP Server</button>
           <button class="tab-btn" data-tab="tab-expr-cycles">Expression Cycles</button>
@@ -206,12 +206,12 @@
           </div>
         </div>
 
-        <!-- Tab 2: Ramifications & Errors -->
-        <div class="tab-content" id="tab-rams">
+        <!-- Tab 2: Polars & Errors -->
+        <div class="tab-content" id="tab-polars">
           <div class="content-grid">
             <div class="feature-info">
-              <h3>Algebraic Ramifications</h3>
-              <p>Rams represent binary outcomes (presence/absence, success/failure) with compact unboxed storage.</p>
+              <h3>Algebraic Polars</h3>
+              <p>Polars represent binary outcomes (presence/absence, success/failure) with compact unboxed storage.</p>
               <ul>
                 <li>Four shapes: <code>&lt;&gt;</code>, <code>&lt;T|&gt;</code>, <code>&lt;|E&gt;</code>, <code>&lt;T|E&gt;</code></li>
                 <li>Monadic bind <code>$&gt;&gt;</code> and positive map <code>$+&gt;</code></li>
@@ -383,7 +383,7 @@ result <span class="tok-op">=</span> raw <span class="tok-op">$&gt;</span> <span
           <div class="content-grid">
             <div class="feature-info">
               <h3>Cycle Escapes &amp; Jumps</h3>
-              <p>Cycles evaluate as expressions returning binary ramifications.</p>
+              <p>Cycles evaluate as expressions returning binary polars.</p>
               <ul>
                 <li><code>i [target]</code> value guard checks equality (equivalent to <code>i == target</code>)</li>
                 <li><code>--&gt;</code> breaks innermost cycle; <code>--&gt;N</code> jumps N outer levels</li>
