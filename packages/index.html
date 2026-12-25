@@ -31,6 +31,11 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    main .feature-info h2 {
+      color: var(--accent-mint);
+      margin: 0 0 0.5rem;
+      font-size: 1.45rem;
+    }
     header a,
     header a:visited,
     main a,
@@ -75,7 +80,7 @@
       <div class="showcase-box" style="margin-bottom: 1.5rem;">
         <div class="content-grid">
           <div class="feature-info">
-            <h3>Debian / Ubuntu (APT)</h3>
+            <h2>Debian / Ubuntu (APT)</h2>
             <p>Supports <code>amd64</code> and <code>arm64</code>. Installs <code>edva</code>, <code>std/</code>, and <code>man edva</code>, resolving <code>clang</code>, LLVM, and <code>lld</code> automatically.</p>
           </div>
           <div class="code-wrapper">
@@ -91,7 +96,7 @@ sudo apt install edva</code></pre>
       <div class="showcase-box" style="margin-bottom: 1.5rem;">
         <div class="content-grid">
           <div class="feature-info">
-            <h3>Fedora / RHEL 9+ (DNF)</h3>
+            <h2>Fedora / RHEL 9+ (DNF)</h2>
             <p>Supports <code>x86_64</code> and <code>aarch64</code>. Both package signatures (<code>gpgcheck=1</code>) and metadata (<code>repo_gpgcheck=1</code>) are verified with Ed25519 GPG.</p>
           </div>
           <div class="code-wrapper">
@@ -102,10 +107,10 @@ sudo dnf install edva</code></pre>
         </div>
       </div>
 
-      <div class="showcase-box">
+      <div class="showcase-box" style="margin-bottom: 1.5rem;">
         <div class="content-grid">
           <div class="feature-info">
-            <h3>Arch Linux (pacman)</h3>
+            <h2>Arch Linux (pacman)</h2>
             <p>Supports <code>x86_64</code> and <code>aarch64</code>. Import and locally sign the Edva Release Signing key before syncing.</p>
           </div>
           <div class="code-wrapper">
@@ -121,6 +126,24 @@ rm /tmp/edva-key.asc
 # Server = https://edva.dev/packages/arch/$arch
 
 sudo pacman -Sy edva</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-box">
+        <div class="content-grid">
+          <div class="feature-info">
+            <h2>NixOS / Nix (Flake)</h2>
+            <p>Supports <code>x86_64-linux</code> and <code>aarch64-linux</code>. Builds from source with LLVM 20 and wraps <code>clang</code> + <code>lld</code> on <code>PATH</code>.</p>
+          </div>
+          <div class="code-wrapper">
+            <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+            <pre><code># Run directly or install into profile
+nix run github:edva-lang/edva -- --version
+nix profile install github:edva-lang/edva
+
+# Or add as a flake input in NixOS / Home Manager:
+# inputs.edva.url = "github:edva-lang/edva";</code></pre>
           </div>
         </div>
       </div>
