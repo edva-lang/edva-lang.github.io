@@ -871,6 +871,94 @@ badge <span class="tok-op">=</span> <span class="tok-str">'⚡</span></code></pr
       </div>
     </section>
 
+    <section id="install" class="showcase">
+      <div class="section-header">
+        <h2>Install Edva <span class="badge">v1.6.10</span></h2>
+        <p>Prebuilt Linux <strong>x86_64</strong> and <strong>arm64</strong> packages with SHA-256 checksums, installing <code>edva</code>, <code>std/</code>, and <code>man edva</code>.</p>
+      </div>
+
+      <div class="showcase-box">
+        <nav class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="install-deb">Debian / Ubuntu (.deb)</button>
+          <button class="tab-btn" data-tab="install-rpm">Fedora / RHEL (.rpm)</button>
+          <button class="tab-btn" data-tab="install-arch">Arch Linux</button>
+          <button class="tab-btn" data-tab="install-tar">Tarball (.tar.gz)</button>
+        </nav>
+
+        <div class="tab-content active" id="install-deb">
+          <div class="content-grid">
+            <div class="feature-info">
+              <h3>Debian / Ubuntu</h3>
+              <p>Use <code>arm64</code> on AArch64 hosts. <code>apt install</code> resolves <code>clang</code>, LLVM, and <code>lld</code> automatically.</p>
+            </div>
+            <div class="code-wrapper">
+              <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+              <pre><code>VER=1.6.10
+ARCH=amd64   # or arm64
+curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva_${VER}_${ARCH}.deb"
+sudo apt install "./edva_${VER}_${ARCH}.deb"
+edva --version</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="install-rpm">
+          <div class="content-grid">
+            <div class="feature-info">
+              <h3>Fedora / RHEL</h3>
+              <p>Use <code>aarch64</code> on ARM64 hosts. Pulls in <code>clang</code>, <code>llvm-libs</code>, and <code>lld</code> via <code>dnf</code>.</p>
+            </div>
+            <div class="code-wrapper">
+              <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+              <pre><code>VER=1.6.10
+ARCH=x86_64  # or aarch64
+curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-${VER}-1.${ARCH}.rpm"
+sudo dnf install "./edva-${VER}-1.${ARCH}.rpm"
+edva --version</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="install-arch">
+          <div class="content-grid">
+            <div class="feature-info">
+              <h3>Arch Linux</h3>
+              <p>Install the prebuilt <code>.pkg.tar.zst</code> directly, or grab <code>PKGBUILD</code> from the release page.</p>
+            </div>
+            <div class="code-wrapper">
+              <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+              <pre><code>VER=1.6.10
+ARCH=x86_64  # or aarch64
+curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-${VER}-1-${ARCH}.pkg.tar.zst"
+sudo pacman -U "edva-${VER}-1-${ARCH}.pkg.tar.zst"
+edva --version</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="install-tar">
+          <div class="content-grid">
+            <div class="feature-info">
+              <h3>Portable Tarball</h3>
+              <p>Works on any Linux <code>x86_64</code> or <code>arm64</code> system with <code>clang</code> and LLVM 18 installed.</p>
+            </div>
+            <div class="code-wrapper">
+              <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+              <pre><code>VER=1.6.10
+ARCH=linux-x86_64  # or linux-arm64
+curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-v${VER}-${ARCH}.tar.gz"
+curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-v${VER}-${ARCH}.tar.gz.sha256"
+sha256sum -c "edva-v${VER}-${ARCH}.tar.gz.sha256"
+tar -xzf "edva-v${VER}-${ARCH}.tar.gz" &amp;&amp; cd "edva-v${VER}-${ARCH}"
+sudo install -Dm755 edva /usr/local/bin/edva
+sudo install -d /usr/local/lib/edva/std &amp;&amp; sudo cp -R std/* /usr/local/lib/edva/std/
+sudo install -Dm644 edva.1 /usr/local/share/man/man1/edva.1</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="nav-links bottom-nav">
       <a href="/edva/" class="btn btn-primary">Read Documentation &rarr;</a>
       <a href="/benchmarks/" class="btn btn-outline">Benchmarks</a>

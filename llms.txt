@@ -134,7 +134,12 @@ types and cannot be implicitly coerced between one another.
 
 ---
 
-# 5. Documentation Index
+# 5. Install (`v1.6.10`) & Documentation Index
+
+Prebuilt Linux `x86_64` and `arm64` (`aarch64`) packages with `.sha256` checksums are published at
+https://github.com/edva-lang/edva/releases/latest (`edva_1.6.10_{amd64,arm64}.deb`,
+`edva-1.6.10-1.{x86_64,aarch64}.rpm`, `edva-1.6.10-1-{x86_64,aarch64}.pkg.tar.zst`, `PKGBUILD`,
+and `edva-v1.6.10-linux-{x86_64,arm64}.tar.gz`). Each package installs `edva`, `std/`, and `edva(1)`.
 
 - [Curated Full Guide](llms-full.txt): Extended language guide, grammar, and standard library modules.
 - [Quickstart](/edva/start/quickstart.html): Introduction to syntax and essential concepts.
