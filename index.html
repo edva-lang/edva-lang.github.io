@@ -873,31 +873,30 @@ badge <span class="tok-op">=</span> <span class="tok-str">'⚡</span></code></pr
 
     <section id="install" class="showcase">
       <div class="section-header">
-        <h2>Install Edva <span class="badge">v1.6.10</span></h2>
-        <p>Prebuilt Linux <strong>x86_64</strong> and <strong>arm64</strong> packages with SHA-256 checksums, installing <code>edva</code>, <code>std/</code>, and <code>man edva</code>.</p>
+        <h2>Install Edva <span class="badge">v1.6.11</span></h2>
+        <p>GPG-signed static repositories for Linux <strong>x86_64</strong> and <strong>arm64</strong>, plus a Nix flake. See <a href="/packages/">edva.dev/packages/</a> for public keys and details.</p>
       </div>
 
       <div class="showcase-box">
         <nav class="tabs-bar" role="tablist">
-          <button class="tab-btn active" data-tab="install-deb">Debian / Ubuntu (.deb)</button>
-          <button class="tab-btn" data-tab="install-rpm">Fedora / RHEL (.rpm)</button>
+          <button class="tab-btn active" data-tab="install-deb">Debian / Ubuntu</button>
+          <button class="tab-btn" data-tab="install-rpm">Fedora / RHEL 9+</button>
           <button class="tab-btn" data-tab="install-arch">Arch Linux</button>
-          <button class="tab-btn" data-tab="install-tar">Tarball (.tar.gz)</button>
+          <button class="tab-btn" data-tab="install-nix">NixOS / Nix</button>
         </nav>
 
         <div class="tab-content active" id="install-deb">
           <div class="content-grid">
             <div class="feature-info">
-              <h3>Debian / Ubuntu</h3>
-              <p>Use <code>arm64</code> on AArch64 hosts. <code>apt install</code> resolves <code>clang</code>, LLVM, and <code>lld</code> automatically.</p>
+              <h3>Debian / Ubuntu (APT)</h3>
+              <p>Supports <code>amd64</code> and <code>arm64</code>. Installs <code>edva</code>, <code>std/</code>, and <code>man edva</code> with <code>apt upgrade</code> support.</p>
             </div>
             <div class="code-wrapper">
               <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-              <pre><code>VER=1.6.10
-ARCH=amd64   # or arm64
-curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva_${VER}_${ARCH}.deb"
-sudo apt install "./edva_${VER}_${ARCH}.deb"
-edva --version</code></pre>
+              <pre><code>sudo curl -fsSL https://edva.dev/packages/edva.gpg -o /etc/apt/keyrings/edva.gpg
+echo "deb [signed-by=/etc/apt/keyrings/edva.gpg] https://edva.dev/packages/apt stable main" | sudo tee /etc/apt/sources.list.d/edva.list
+sudo apt update
+sudo apt install edva</code></pre>
             </div>
           </div>
         </div>
@@ -905,16 +904,13 @@ edva --version</code></pre>
         <div class="tab-content" id="install-rpm">
           <div class="content-grid">
             <div class="feature-info">
-              <h3>Fedora / RHEL</h3>
-              <p>Use <code>aarch64</code> on ARM64 hosts. Pulls in <code>clang</code>, <code>llvm-libs</code>, and <code>lld</code> via <code>dnf</code>.</p>
+              <h3>Fedora / RHEL 9+ (DNF)</h3>
+              <p>Supports <code>x86_64</code> and <code>aarch64</code>. Verifies both package and metadata GPG signatures.</p>
             </div>
             <div class="code-wrapper">
               <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-              <pre><code>VER=1.6.10
-ARCH=x86_64  # or aarch64
-curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-${VER}-1.${ARCH}.rpm"
-sudo dnf install "./edva-${VER}-1.${ARCH}.rpm"
-edva --version</code></pre>
+              <pre><code>sudo curl -fsSL https://edva.dev/packages/edva.repo -o /etc/yum.repos.d/edva.repo
+sudo dnf install edva</code></pre>
             </div>
           </div>
         </div>
@@ -922,37 +918,39 @@ edva --version</code></pre>
         <div class="tab-content" id="install-arch">
           <div class="content-grid">
             <div class="feature-info">
-              <h3>Arch Linux</h3>
-              <p>Install the prebuilt <code>.pkg.tar.zst</code> directly, or grab <code>PKGBUILD</code> from the release page.</p>
+              <h3>Arch Linux (pacman)</h3>
+              <p>Built natively against Arch's current <code>libLLVM</code>. Import and locally sign the Edva Release Signing key once.</p>
             </div>
             <div class="code-wrapper">
               <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-              <pre><code>VER=1.6.10
-ARCH=x86_64  # or aarch64
-curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-${VER}-1-${ARCH}.pkg.tar.zst"
-sudo pacman -U "edva-${VER}-1-${ARCH}.pkg.tar.zst"
-edva --version</code></pre>
+              <pre><code>curl -fsSL https://edva.dev/packages/key.asc -o /tmp/edva-key.asc
+sudo pacman-key --add /tmp/edva-key.asc
+sudo pacman-key --lsign-key baldgeorge@users.noreply.github.com
+rm /tmp/edva-key.asc
+
+# Add to /etc/pacman.conf:
+# [edva]
+# SigLevel = Required DatabaseOptional
+# Server = https://edva.dev/packages/arch/$arch
+
+sudo pacman -Sy edva</code></pre>
             </div>
           </div>
         </div>
 
-        <div class="tab-content" id="install-tar">
+        <div class="tab-content" id="install-nix">
           <div class="content-grid">
             <div class="feature-info">
-              <h3>Portable Tarball</h3>
-              <p>Works on any Linux <code>x86_64</code> or <code>arm64</code> system with <code>clang</code> and LLVM 18 installed.</p>
+              <h3>NixOS / Nix (Flake)</h3>
+              <p>Supports <code>x86_64-linux</code> and <code>aarch64-linux</code>. Builds with LLVM 20 and wraps <code>clang</code> and <code>lld</code> on <code>PATH</code>.</p>
             </div>
             <div class="code-wrapper">
               <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-              <pre><code>VER=1.6.10
-ARCH=linux-x86_64  # or linux-arm64
-curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-v${VER}-${ARCH}.tar.gz"
-curl -LO "https://github.com/edva-lang/edva/releases/download/v${VER}/edva-v${VER}-${ARCH}.tar.gz.sha256"
-sha256sum -c "edva-v${VER}-${ARCH}.tar.gz.sha256"
-tar -xzf "edva-v${VER}-${ARCH}.tar.gz" &amp;&amp; cd "edva-v${VER}-${ARCH}"
-sudo install -Dm755 edva /usr/local/bin/edva
-sudo install -d /usr/local/lib/edva/std &amp;&amp; sudo cp -R std/* /usr/local/lib/edva/std/
-sudo install -Dm644 edva.1 /usr/local/share/man/man1/edva.1</code></pre>
+              <pre><code>nix run github:edva-lang/edva -- --version
+nix profile install github:edva-lang/edva
+
+# Or in flake.nix:
+# inputs.edva.url = "github:edva-lang/edva";</code></pre>
             </div>
           </div>
         </div>
