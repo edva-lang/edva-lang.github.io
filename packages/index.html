@@ -36,6 +36,13 @@
       margin: 0 0 0.5rem;
       font-size: 1.45rem;
     }
+    .sh-cmd { color: var(--syn-function); font-weight: 500; }
+    .sh-kw  { color: var(--syn-keyword); }
+    .sh-flag { color: var(--syn-number); }
+    .sh-str { color: var(--syn-string); }
+    .sh-cmt { color: var(--syn-comment); font-style: italic; }
+    .sh-op  { color: var(--syn-operator); }
+    .sh-url { color: var(--syn-type); }
     header a,
     header a:visited,
     main a,
@@ -85,10 +92,10 @@
           </div>
           <div class="code-wrapper">
             <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-            <pre><code>sudo curl -fsSL https://edva.dev/packages/edva.gpg -o /etc/apt/keyrings/edva.gpg
-echo "deb [signed-by=/etc/apt/keyrings/edva.gpg] https://edva.dev/packages/apt stable main" | sudo tee /etc/apt/sources.list.d/edva.list
-sudo apt update
-sudo apt install edva</code></pre>
+            <pre><code><span class="sh-kw">sudo</span> <span class="sh-cmd">curl</span> <span class="sh-flag">-fsSL</span> <span class="sh-url">https://edva.dev/packages/edva.gpg</span> <span class="sh-flag">-o</span> /etc/apt/keyrings/edva.gpg
+<span class="sh-cmd">echo</span> <span class="sh-str">"deb [signed-by=/etc/apt/keyrings/edva.gpg] https://edva.dev/packages/apt stable main"</span> <span class="sh-op">|</span> <span class="sh-kw">sudo</span> <span class="sh-cmd">tee</span> /etc/apt/sources.list.d/edva.list
+<span class="sh-kw">sudo</span> <span class="sh-cmd">apt</span> update
+<span class="sh-kw">sudo</span> <span class="sh-cmd">apt</span> install edva</code></pre>
           </div>
         </div>
       </div>
@@ -101,8 +108,8 @@ sudo apt install edva</code></pre>
           </div>
           <div class="code-wrapper">
             <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-            <pre><code>sudo curl -fsSL https://edva.dev/packages/edva.repo -o /etc/yum.repos.d/edva.repo
-sudo dnf install edva</code></pre>
+            <pre><code><span class="sh-kw">sudo</span> <span class="sh-cmd">curl</span> <span class="sh-flag">-fsSL</span> <span class="sh-url">https://edva.dev/packages/edva.repo</span> <span class="sh-flag">-o</span> /etc/yum.repos.d/edva.repo
+<span class="sh-kw">sudo</span> <span class="sh-cmd">dnf</span> install edva</code></pre>
           </div>
         </div>
       </div>
@@ -115,17 +122,17 @@ sudo dnf install edva</code></pre>
           </div>
           <div class="code-wrapper">
             <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-            <pre><code>curl -fsSL https://edva.dev/packages/key.asc -o /tmp/edva-key.asc
-sudo pacman-key --add /tmp/edva-key.asc
-sudo pacman-key --lsign-key baldgeorge@users.noreply.github.com
-rm /tmp/edva-key.asc
+            <pre><code><span class="sh-cmd">curl</span> <span class="sh-flag">-fsSL</span> <span class="sh-url">https://edva.dev/packages/key.asc</span> <span class="sh-flag">-o</span> /tmp/edva-key.asc
+<span class="sh-kw">sudo</span> <span class="sh-cmd">pacman-key</span> <span class="sh-flag">--add</span> /tmp/edva-key.asc
+<span class="sh-kw">sudo</span> <span class="sh-cmd">pacman-key</span> <span class="sh-flag">--lsign-key</span> baldgeorge@users.noreply.github.com
+<span class="sh-cmd">rm</span> /tmp/edva-key.asc
 
-# Add to /etc/pacman.conf:
-# [edva]
-# SigLevel = Required DatabaseOptional
-# Server = https://edva.dev/packages/arch/$arch
+<span class="sh-cmt"># Add to /etc/pacman.conf:</span>
+<span class="sh-cmt"># [edva]</span>
+<span class="sh-cmt"># SigLevel = Required DatabaseOptional</span>
+<span class="sh-cmt"># Server = https://edva.dev/packages/arch/$arch</span>
 
-sudo pacman -Sy edva</code></pre>
+<span class="sh-kw">sudo</span> <span class="sh-cmd">pacman</span> <span class="sh-flag">-Sy</span> edva</code></pre>
           </div>
         </div>
       </div>
@@ -138,12 +145,12 @@ sudo pacman -Sy edva</code></pre>
           </div>
           <div class="code-wrapper">
             <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
-            <pre><code># Run directly or install into profile
-nix run github:edva-lang/edva -- --version
-nix profile install github:edva-lang/edva
+            <pre><code><span class="sh-cmt"># Run directly or install into profile</span>
+<span class="sh-cmd">nix</span> run <span class="sh-url">github:edva-lang/edva</span> <span class="sh-op">--</span> <span class="sh-flag">--version</span>
+<span class="sh-cmd">nix</span> profile install <span class="sh-url">github:edva-lang/edva</span>
 
-# Or add as a flake input in NixOS / Home Manager:
-# inputs.edva.url = "github:edva-lang/edva";</code></pre>
+<span class="sh-cmt"># Or add as a flake input in NixOS / Home Manager:</span>
+<span class="sh-cmt"># inputs.edva.url = "github:edva-lang/edva";</span></code></pre>
           </div>
         </div>
       </div>
