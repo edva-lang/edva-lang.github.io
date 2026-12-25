@@ -11,6 +11,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=4">
+  <style>
+    .packages-intro {
+      margin: 1.25rem 0 1rem;
+      line-height: 1.65;
+    }
+    .packages-links {
+      margin: 0.75rem 0 0;
+      line-height: 1.6;
+    }
+    main a,
+    main a:visited {
+      color: var(--accent-ice);
+      text-decoration: underline;
+      text-decoration-color: rgba(126, 200, 242, 0.45);
+      text-underline-offset: 3px;
+    }
+    main a:hover,
+    main a:focus {
+      color: var(--accent-mint);
+      text-decoration-color: var(--accent-mint);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -31,8 +53,8 @@
     <section class="showcase" style="padding-top: 2.5rem;">
       <div class="section-header">
         <h1>Package Repositories</h1>
-        <p>GPG-signed static repositories for Linux <strong>x86_64</strong> and <strong>arm64</strong> (<code>aarch64</code>), signed by <strong>Edva Release Signing</strong> (<code>baldgeorge@users.noreply.github.com</code>). The latest 5 releases are retained here; older releases remain archived on <a href="https://github.com/edva-lang/edva/releases">GitHub Releases</a>.</p>
-        <p style="margin-top:0.5rem;">Public keys: <a href="./key.asc"><code>key.asc</code></a> (ASCII-armored) &middot; <a href="./edva.gpg"><code>edva.gpg</code></a> (dearmored keyring) &middot; <a href="./edva.repo"><code>edva.repo</code></a> (DNF/YUM)</p>
+        <p class="packages-intro">GPG-signed static repositories for Linux <strong>x86_64</strong> and <strong>arm64</strong> (<code>aarch64</code>), signed by <strong>Edva Release Signing</strong> (<code>baldgeorge@users.noreply.github.com</code>). The latest 5 releases are retained here; older releases remain archived on <a href="https://github.com/edva-lang/edva/releases">GitHub Releases</a>.</p>
+        <p class="packages-links">Public keys: <a href="./key.asc"><code>key.asc</code></a> (ASCII-armored) &middot; <a href="./edva.gpg"><code>edva.gpg</code></a> (dearmored keyring) &middot; <a href="./edva.repo"><code>edva.repo</code></a> (DNF/YUM)</p>
       </div>
 
       <div class="showcase-box" style="margin-bottom: 1.5rem;">
