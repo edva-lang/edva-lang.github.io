@@ -1,0 +1,16 @@
+Package: edva
+Version: 1.6.10-1
+Architecture: amd64
+Maintainer: baldgeorge <baldgeorge@users.noreply.github.com>
+Installed-Size: 8205
+Depends: clang, libllvm18, lld
+Filename: pool/main/e/edva/edva_1.6.10_amd64.deb
+Size: 2713474
+MD5sum: 784358c44287edcd97fc06c19bfb4510
+SHA1: 03fda77f7f2922380636a8597873eac970eb1699
+SHA256: d81706b502c96b757fda29d54f14b8746c773ca3fef912bd1e54e014bab129a8
+Section: devel
+Priority: optional
+Homepage: https://github.com/edva-lang/edva
+Description: The Edva programming language compiler, stdlib, and toolchain
+

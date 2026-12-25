@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Fri, 25 Dec 2026 13:30:17 +0000
+Description: Edva programming language packages
+Label: Edva
+Origin: Edva
+Suite: stable
+MD5Sum:
+ 67531de895b74ab1c2032f8316e46743              543 main/binary-amd64/Packages
+ 2d7d5026eb6fd72051f74471c2cead0d              412 main/binary-amd64/Packages.gz
+ bc9270e1835b09adbeab4f09d8013ff5              543 main/binary-arm64/Packages
+ 1b3fcfc09150bc6b5d1e9a337cbe0bb7              410 main/binary-arm64/Packages.gz
+SHA1:
+ e2ebbd8bbfa1d3f110c0452f0c6f42bd890cd06a              543 main/binary-amd64/Packages
+ 26132cacbf36376403384cdcf1b036014cccf053              412 main/binary-amd64/Packages.gz
+ dc546bb79f34bb6c1f55341c90fd8fb97245eb7f              543 main/binary-arm64/Packages
+ 8d8f41cd77a9d42876b286ee9bd881960ebc1eb4              410 main/binary-arm64/Packages.gz
+SHA256:
+ cc9efa078fdf4c7a7b4195cc8e3460b3eb54046ed76f495377d7e98540a69bf9              543 main/binary-amd64/Packages
+ b3dfa0d1677c96b01c6a0e4418eddeb1f73b2dcbebbfc998d1a642a81c45917b              412 main/binary-amd64/Packages.gz
+ 79c1e84a951ab27a2c07158cb07771b93eb68a1830a026b983a3f8efbe7f8c15              543 main/binary-arm64/Packages
+ 1a39b00570cccc6ecc66edcbccedbb9ee7d6ac1c1cf608fb55528e5228a133d5              410 main/binary-arm64/Packages.gz
+SHA512:
+ 165d4630afb492d4ae0c29de135e106ffe7300cb973efbac6d15b96adff077fba15b66204d2bab4b156edefc03dbaa02e9b85e7818344d9224ca8f4692a2c952              543 main/binary-amd64/Packages
+ d4059460a6661af82ca80371a0bde3655c5a4e83384689bf4faa8c207cb9bd7daccc7e691c90f8f4479a6743cb4f8259b51c584d52491acb3d5b8a868caf1856              412 main/binary-amd64/Packages.gz
+ 1cff312a13cd1e4e17b29183cf207a11d1ae0e792affe95a4eb7fa39db2e30cdf4ad0e4112bace59bdc4b3f0abc9aaba02254efe7dc5216c2a3eb51b67425929              543 main/binary-arm64/Packages
+ 50c029509feac848f0148916f78d59911741822de516ced064b4a736a144394fa80dd1ecd722fa0d19af98ad321b46deee6127c127f94f893d5451ea13bf0e91              410 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQS8IWPfLEifQdB+jAFB5XWpFmdFyAUCay5v6QAKCRBB5XWpFmdF
+yPtCAQCIWF9ecvZ3PgwQgj6LhisUn9SFchApuC9rg0fSspauggEAtGoK/1FTvZYv
+rSjojxILmpUPFRhBCEWbz7NdoabGoQ4=
+=vlPz
+-----END PGP SIGNATURE-----

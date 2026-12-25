@@ -1,0 +1,7 @@
+[edva]
+name=Edva Programming Language
+baseurl=https://edva.dev/packages/rpm/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://edva.dev/packages/key.asc
