@@ -105,6 +105,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    #install .section-header p {
+      margin: 1.25rem 0 2rem;
+      line-height: 1.65;
+    }
+    #install .section-header a,
+    #install .section-header a:visited {
+      color: var(--accent-ice);
+      text-decoration: underline;
+      text-decoration-color: rgba(126, 200, 242, 0.45);
+      text-underline-offset: 3px;
+    }
+    #install .section-header a:hover,
+    #install .section-header a:focus {
+      color: var(--accent-mint);
+      text-decoration-color: var(--accent-mint);
+    }
+    #install .showcase-box .content-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    #install .code-wrapper pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--card-border);
+      margin: 3.5rem 0 2.5rem;
+    }
+  </style>
   <link rel="alternate" type="text/markdown" title="LLM Context (llms.txt)" href="/llms.txt">
   <link rel="alternate" type="text/markdown" title="Complete LLM Reference (llms-full.txt)" href="/llms-full.txt">
 </head>
@@ -871,9 +902,11 @@ badge <span class="tok-op">=</span> <span class="tok-str">'⚡</span></code></pr
       </div>
     </section>
 
+    <hr class="section-divider">
+
     <section id="install" class="showcase">
       <div class="section-header">
-        <h2>Install Edva <span class="badge">v1.6.11</span></h2>
+        <h2 class="showcase-title">Install Edva <span class="badge">v1.6.11</span></h2>
         <p>GPG-signed static repositories for Linux <strong>x86_64</strong> and <strong>arm64</strong>, plus a Nix flake. See <a href="/packages/">edva.dev/packages/</a> for public keys and details.</p>
       </div>
 
